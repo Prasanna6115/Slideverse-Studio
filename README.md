@@ -8,6 +8,11 @@ Static website files for Slideverse Designs. The archive's existing page, brandi
 - `assets/css/style.css` — site styles and responsive layout
 - `assets/js/script.js` — navigation, contact links, animations, and portfolio slideshow
 - `assets/images/` — logo, favicon, social preview, and portfolio slide images
+- `assets/templates/` — downloadable PowerPoint template files
+- `assets/js/templates-data.js` — template catalog entries and access settings
+- `templates/index.html` — searchable, filterable template catalog page
+- `assets/css/templates.css` — catalog page styles
+- `assets/js/templates.js` — catalog rendering, search, and filters
 - `sitemap.xml` — current sitemap
 - `robots.txt` — crawler rules and sitemap location
 
@@ -21,6 +26,7 @@ Open `index.html` in a browser, or serve this folder with a local static file se
 - Edit styles in `assets/css/style.css` and behavior in `assets/js/script.js`.
 - Replace portfolio slides in `assets/images/portfolio-deck/` using the existing filenames (`slide-1.webp` through `slide-7.webp`) to keep the page references working.
 - Contact settings are defined near the top of `assets/js/script.js` in `CONTACT_CONFIG`.
+- Add future templates by placing the `.pptx` file in `assets/templates/` and adding one entry to `assets/js/templates-data.js`. Set `access` to `free` or `paid`; paid entries can include a `priceLabel` and `purchaseUrl` when those details are ready.
 - If the live website address changes, update the canonical/social metadata and structured data in `index.html`, plus the sitemap and robots sitemap URL.
 - Update `lastmod` in `sitemap.xml` when the indexed page changes.
 
