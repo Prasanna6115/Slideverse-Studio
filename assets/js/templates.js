@@ -15,12 +15,11 @@
       ? '<span class="template-unavailable" aria-disabled="true">Premium access coming soon</span>'
       : '<a class="button button-primary template-action" href="' + esc(item.file) + '" download>Download PowerPoint <span aria-hidden="true">↓</span></a>';
     const price = paid && item.priceLabel ? '<span class="template-price">' + esc(item.priceLabel) + '</span>' : "";
+    const thumbnail = item.thumbnail
+      ? '<div class="template-thumb-wrap"><img class="template-cover" src="' + esc(item.thumbnail) + '" alt="First slide thumbnail of ' + esc(item.title) + '" loading="lazy"></div>'
+      : '<div class="template-art template-art-' + ((index % 3) + 1) + '"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-monogram">' + esc((item.category || "S").slice(0, 1).toUpperCase()) + '</span><span class="art-mark">SLIDEVERSE<br>DESIGNS</span></div>';
     return '<article class="template-card" data-template-id="' + esc(item.id) + '">' +
-      '<div class="template-art template-art-' + ((index % 3) + 1) + '">' +
-        '<span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span>' +
-        '<span class="art-monogram">' + esc((item.category || "S").slice(0, 1).toUpperCase()) + '</span>' +
-        '<span class="art-mark">SLIDEVERSE<br>DESIGNS</span>' +
-      '</div>' +
+      thumbnail +
       '<div class="template-card-body">' +
         '<div class="template-meta"><span class="category-tag">' + esc(item.category) + '</span><span class="access-tag access-' + (paid ? 'paid' : 'free') + '">' + (paid ? 'Premium' : 'Free') + '</span></div>' +
         '<h3>' + esc(item.title) + '</h3>' +

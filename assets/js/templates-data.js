@@ -1,4 +1,4 @@
-/* Public catalogue. Preview opens the original PPTX, not generated slide images. */
+/* Public catalogue. Cards use first-slide thumbnails; preview opens the original PPTX. */
 window.SLIDEVERSE_TEMPLATES = [
   {
     "id": "classical-literature",
@@ -7,6 +7,7 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
+    "thumbnail": "../assets/images/template-thumbnails/classical-literature.png",
     "file": "../assets/templates/Classical%20Literature%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
@@ -16,6 +17,7 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
+    "thumbnail": "../assets/images/template-thumbnails/agriculture.png",
     "file": "../assets/templates/Agriculture%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
@@ -25,6 +27,7 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
+    "thumbnail": "../assets/images/template-thumbnails/architecture.png",
     "file": "../assets/templates/Architecture%20Presentation%20-%20SLIDEVERSE.pptx"
   }
 ];

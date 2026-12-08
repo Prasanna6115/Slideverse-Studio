@@ -86,3 +86,8 @@ body.preview-open { overflow:hidden; }
 .preview-fallback { margin:12px 0 0; color:var(--text-2); font-size:.85rem; }
 .preview-fallback a { color:var(--lavender); text-decoration:underline; }
 @media(max-width:640px) { .pptx-viewer-wrap { min-height:360px; height:68vh; } }
+
+/* First-slide thumbnails on template cards; live PPTX viewer remains separate. */
+.template-thumb-wrap { min-height:225px; overflow:hidden; background:#100b1d; border-bottom:1px solid var(--line); }
+.template-thumb-wrap .template-cover { display:block; width:100%; height:225px; object-fit:cover; object-position:center; }
+@media(max-width:640px) { .template-thumb-wrap,.template-thumb-wrap .template-cover { min-height:200px; height:200px; } }

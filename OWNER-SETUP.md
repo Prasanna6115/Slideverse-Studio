@@ -7,8 +7,8 @@
 - Template metadata saved as unpublished drafts.
 - Owner-only publish/unpublish controls.
 - SQL schema with row-level security and an explicit owner allow-list.
-- Public gallery preview now embeds each original PPTX using Microsoft Office Online Viewer; it does not depend on generated WebP slide images.
-- Preview is an actual PowerPoint presentation viewer, not a static slide-image gallery.
+- Public gallery cards use a generated first-slide PNG thumbnail for visual browsing.
+- Clicking Preview embeds the original PPTX using Microsoft Office Online Viewer; the preview itself is not a static slide-image gallery.
 
 ## Required one-time setup (not possible without your own account credentials)
 1. Create a Supabase project.
