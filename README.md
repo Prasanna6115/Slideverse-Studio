@@ -35,3 +35,7 @@ The site is static and sends enquiries through the listed WhatsApp and email lin
 
 ## Owner dashboard development
 See `OWNER-SETUP.md` and `supabase/schema.sql` before enabling `/owner/`. The owner dashboard requires Supabase project configuration. Newly uploaded PPTX preview rendering needs a separately deployed server-side conversion worker; payment and premium delivery are not enabled yet.
+
+
+## PowerPoint previews
+The public template preview modal embeds the original PPTX using Microsoft Office Online Viewer. The source PPTX must be publicly reachable for this viewer to load it. Do not use this method for premium/private files; those require a protected preview service.

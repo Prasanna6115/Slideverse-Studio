@@ -1,4 +1,4 @@
-/* Public catalogue fallback. Owner-managed records are loaded from Supabase when configured. */
+/* Public catalogue. Preview opens the original PPTX, not generated slide images. */
 window.SLIDEVERSE_TEMPLATES = [
   {
     "id": "classical-literature",
@@ -7,9 +7,7 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
-    "file": "../assets/templates/Classical%20Literature%20Presentation%20-%20SLIDEVERSE.pptx",
-    "preview": "../assets/images/template-previews/classical-literature/slide-1.webp",
-    "slidesPath": "../assets/images/template-previews/classical-literature/"
+    "file": "../assets/templates/Classical%20Literature%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
     "id": "agriculture",
@@ -18,9 +16,7 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
-    "file": "../assets/templates/Agriculture%20Presentation%20-%20SLIDEVERSE.pptx",
-    "preview": "../assets/images/template-previews/agriculture/slide-1.webp",
-    "slidesPath": "../assets/images/template-previews/agriculture/"
+    "file": "../assets/templates/Agriculture%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
     "id": "architecture",
@@ -29,8 +25,6 @@ window.SLIDEVERSE_TEMPLATES = [
     "access": "free",
     "format": "PowerPoint",
     "slides": 10,
-    "file": "../assets/templates/Architecture%20Presentation%20-%20SLIDEVERSE.pptx",
-    "preview": "../assets/images/template-previews/architecture/slide-1.webp",
-    "slidesPath": "../assets/images/template-previews/architecture/"
+    "file": "../assets/templates/Architecture%20Presentation%20-%20SLIDEVERSE.pptx"
   }
 ];

@@ -76,3 +76,13 @@
 .preview-thumb img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:4px; }
 body.preview-open { overflow:hidden; }
 @media(max-width:640px) { .slide-preview-modal { padding:8px; } .slide-preview-dialog { padding:14px; max-height:96vh; } .preview-stage { grid-template-columns:32px minmax(0,1fr) 32px; gap:5px; } .preview-prev,.preview-next { width:32px; height:32px; font-size:1.3rem; } .preview-thumb { flex-basis:84px; } }
+
+/* Original PowerPoint preview viewer */
+.pptx-preview-dialog { width:min(1180px,100%); }
+.preview-help { color:var(--text-2); font-size:.85rem; margin-top:4px; }
+.pptx-viewer-wrap { position:relative; width:100%; height:min(70vh,760px); min-height:420px; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:#08060e; }
+.pptx-viewer { position:relative; z-index:1; display:block; width:100%; height:100%; border:0; background:#fff; }
+.pptx-loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--text-2); }
+.preview-fallback { margin:12px 0 0; color:var(--text-2); font-size:.85rem; }
+.preview-fallback a { color:var(--lavender); text-decoration:underline; }
+@media(max-width:640px) { .pptx-viewer-wrap { min-height:360px; height:68vh; } }

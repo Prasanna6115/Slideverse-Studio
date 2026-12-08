@@ -7,8 +7,8 @@
 - Template metadata saved as unpublished drafts.
 - Owner-only publish/unpublish controls.
 - SQL schema with row-level security and an explicit owner allow-list.
-- Three existing PPTX decks rendered into 30 real WebP slide previews.
-- Public gallery cards now use real first-slide thumbnails and include a slide-preview modal with thumbnails, previous/next, keyboard arrows and Escape.
+- Public gallery preview now embeds each original PPTX using Microsoft Office Online Viewer; it does not depend on generated WebP slide images.
+- Preview is an actual PowerPoint presentation viewer, not a static slide-image gallery.
 
 ## Required one-time setup (not possible without your own account credentials)
 1. Create a Supabase project.
@@ -19,7 +19,7 @@
 6. Never put a `service_role` key in browser files or commit it to GitHub.
 
 ## Important limitations to finish before public owner uploads
-- The upload interface currently stores PPTX files privately and creates drafts. It does **not yet automatically render slides for newly uploaded PPTX files**. A server-side conversion worker (LibreOffice-based, isolated from the public browser) must be deployed and connected before enabling automatic preview generation. Do not pretend this is done.
+- The upload interface currently stores PPTX files privately and creates drafts. It does **not yet automatically publish a preview for newly uploaded private PPTX files**. Microsoft's public Office viewer requires a publicly reachable file URL, so it must not be used to expose premium/private files. A protected preview/conversion service is still required for owner-uploaded and premium templates.
 - The public gallery currently uses the three bundled sample templates as its fallback catalogue. The Supabase public-catalogue loader and secure free/premium delivery endpoint must be connected before owner-created records automatically appear on the public page.
 - Premium downloads must remain private and must only be released by a server endpoint after verified payment. Payment gateway integration is intentionally not included yet.
 - Do not use direct public file URLs for premium files.
