@@ -1,37 +1,33 @@
-# Slideverse Owner Dashboard — setup notes
+# Slideverse Admin Workspace setup
 
-## Included now
-- `/owner/` private sign-in and owner template manager UI.
-- Supabase Auth integration (email/password).
-- PPTX upload to a **private** `template-files` Storage bucket.
-- Template metadata saved as unpublished drafts.
-- Owner-only publish/unpublish controls.
-- SQL schema with row-level security and an explicit owner allow-list.
-- Public gallery cards use a generated first-slide PNG thumbnail for visual browsing.
-- Clicking Preview embeds the original PPTX using Microsoft Office Online Viewer; the preview itself is not a static slide-image gallery.
+The `/owner/` workspace uses Supabase email/password authentication and the original Slideverse logo. The owner allow-list and database policies remain responsible for protecting edits. The browser uses only the Supabase anon/publishable key in `config.js`.
 
-## Required one-time setup (not possible without your own account credentials)
+## First-time setup
+
 1. Create a Supabase project.
 2. Run `supabase/schema.sql` in its SQL Editor.
-3. Create your owner login under Authentication → Users.
-4. Copy that user's UUID and insert it into `public.site_owners` using the SQL comment at the bottom of the schema.
-5. Put the Supabase project URL and **anon/public key only** in `owner/config.js`.
-6. Never put a `service_role` key in browser files or commit it to GitHub.
+3. Create an owner login in Authentication → Users.
+4. Insert that user's UUID into `public.site_owners`, following the commented example at the end of `schema.sql`.
+5. Set the Supabase project URL and public anon/publishable key in `owner/config.js`.
+6. Serve the site over HTTPS and check owner sign-in, upload, publish, edits, deletion, and public listing visibility.
 
-## Important limitations to finish before public owner uploads
-- The upload interface currently stores PPTX files privately and creates drafts. It does **not yet automatically publish a preview for newly uploaded private PPTX files**. Microsoft's public Office viewer requires a publicly reachable file URL, so it must not be used to expose premium/private files. A protected preview/conversion service is still required for owner-uploaded and premium templates.
-- The public gallery currently uses the three bundled sample templates as its fallback catalogue. The Supabase public-catalogue loader and secure free/premium delivery endpoint must be connected before owner-created records automatically appear on the public page.
-- Premium downloads must remain private and must only be released by a server endpoint after verified payment. Payment gateway integration is intentionally not included yet.
-- Do not use direct public file URLs for premium files.
-- Static host deploy alone does not configure Supabase. Complete the setup and test with a private/staging deployment before publishing.
+If the project already has the original tables, run `supabase/migrations/20261208_add_template_price.sql` once. It adds the price and optional preview URL fields. Do not run it instead of the full schema on a new project.
 
-## Local preview
-Open `index.html` with a local static server (recommended) or use the existing Netlify preview. The owner dashboard is at `/owner/`.
+## Working features
 
+- Overview counts for total, published, draft, and paid templates
+- Search and filters for templates
+- PPTX upload to private storage as a draft
+- Edit title, category, description, Free/Paid access, and INR price
+- Set or change an optional public HTTPS preview image URL
+- Publish/unpublish and delete records
+- Public Templates page loads published metadata from Supabase and refreshes regularly
+- Original bundled templates remain visible as fallbacks
 
-## Template card behaviour and pricing
-- Each existing template card cycles through its 10 generated slide thumbnails automatically (about every 1.8 seconds).
-- Hovering a card pauses the carousel and reveals the preview affordance; clicking the mini-slide or Preview button opens the original PPTX in the Office Online Viewer.
-- Owner upload form includes category, Free/Premium and INR price for Premium items.
-- For an existing Supabase project, run `supabase/migrations/20261208_add_template_price.sql` once to add the price column.
-- The current owner upload still creates a draft. The existing static catalogue does not yet automatically sync newly uploaded Supabase records into the public gallery. That needs the next integration step: public catalogue query + preview generation/storage workflow. The three sample decks' mini-slide assets are already generated.
+The public site requests metadata fields only. It does not receive `file_path` or expose private PowerPoint objects. Published title, category, description, access, price, and public preview image URL propagate to the catalog.
+
+## Delivery still needs server-side work
+
+The Supabase `template-files` bucket is private. The package does not contain a PPTX conversion worker, a safe free-download endpoint, or a payment gateway and verified premium-delivery service. A preview image can be attached by entering an HTTPS image URL intended for public display. Do not put private PPTX URLs in `preview_url`, make the file bucket public, or pass private files to the Microsoft Office Online Viewer.
+
+Premium records currently display their access type and price, but the site does not accept payment or release premium files. Free records created in the dashboard also do not yet have a public download link. Implement and deploy a server-side delivery service before enabling either kind of file delivery.

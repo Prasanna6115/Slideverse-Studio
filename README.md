@@ -1,41 +1,48 @@
 # Slideverse Studio website
 
-Static website files for Slideverse Designs. The archive's existing page, branding, contact details, metadata, robots rules, and sitemap are retained. The canonical website remains `https://slideversestudio.netlify.app/`.
+Static website files for Slideverse Designs. The public home page, styles, assets, templates, metadata, and contact details remain part of the original site. The private owner area is at `/owner/`.
 
 ## Project structure
 
-- `index.html` — page content, SEO metadata, and structured data
-- `assets/css/style.css` — site styles and responsive layout
-- `assets/js/script.js` — navigation, contact links, animations, and portfolio slideshow
-- `assets/images/` — logo, favicon, social preview, and portfolio slide images
-- `assets/templates/` — downloadable PowerPoint template files
-- `assets/js/templates-data.js` — template catalog entries and access settings
-- `templates/index.html` — searchable, filterable template catalog page
-- `assets/css/templates.css` — catalog page styles
-- `assets/js/templates.js` — catalog rendering, search, and filters
-- `sitemap.xml` — current sitemap
-- `robots.txt` — crawler rules and sitemap location
+- `index.html` — public home page
+- `assets/css/` and `assets/js/` — public site styles and behavior
+- `assets/images/` — Slideverse logo, favicon, portfolio, and bundled template previews
+- `assets/templates/` — bundled PowerPoint templates
+- `templates/index.html` — searchable public template catalog
+- `assets/js/templates-data.js` — bundled fallback catalog
+- `assets/js/public-catalog.js` — Supabase published-metadata loader; never requests PPTX file paths
+- `owner/` — private neon-violet admin workspace, sign-in, and configuration
+- `supabase/schema.sql` — first-time database and private storage setup
+- `supabase/migrations/20261208_add_template_price.sql` — existing-project update for price and public preview URL fields
 
 ## Preview locally
 
-Open `index.html` in a browser, or serve this folder with a local static file server. The site uses Google Fonts when online and falls back to system fonts offline.
+Serve this folder through a local static web server, then open `/` for the site or `/owner/` for the admin workspace. Supabase Auth and database features require a configured Supabase project and an allowed owner account.
 
-## Updating the site
+## Admin features
 
-- Edit the page in `index.html`; keep the existing public site URL in canonical, Open Graph, and structured data unless the live domain changes.
-- Edit styles in `assets/css/style.css` and behavior in `assets/js/script.js`.
-- Replace portfolio slides in `assets/images/portfolio-deck/` using the existing filenames (`slide-1.webp` through `slide-7.webp`) to keep the page references working.
-- Contact settings are defined near the top of `assets/js/script.js` in `CONTACT_CONFIG`.
-- Add future templates by placing the `.pptx` file in `assets/templates/` and adding one entry to `assets/js/templates-data.js`. Set `access` to `free` or `paid`; paid entries can include a `priceLabel` and `purchaseUrl` when those details are ready.
-- If the live website address changes, update the canonical/social metadata and structured data in `index.html`, plus the sitemap and robots sitemap URL.
-- Update `lastmod` in `sitemap.xml` when the indexed page changes.
+The admin workspace includes Overview, Templates, Upload Center, Analytics, and Settings. Signed-in owners can upload PPTX files, edit listing details and Free/Paid pricing, publish or unpublish, search/filter, and delete records. Published metadata is queried from Supabase on the public Templates page and refreshes on focus and every 30 seconds. The bundled three templates remain as fallbacks when they do not have a matching live title.
 
-The site is static and sends enquiries through the listed WhatsApp and email links; it does not store customer submissions.
+Only the Supabase public anon/publishable key belongs in `owner/config.js`; never put a service-role key there. Access to owner writes is enforced by Supabase Auth, the `site_owners` allow-list, and row-level security. Anonymous SQL grants expose only catalog display columns, not private storage paths.
 
+## Supabase setup
 
-## Owner dashboard development
-See `OWNER-SETUP.md` and `supabase/schema.sql` before enabling `/owner/`. The owner dashboard requires Supabase project configuration. Newly uploaded PPTX preview rendering needs a separately deployed server-side conversion worker; payment and premium delivery are not enabled yet.
+For a new Supabase project:
 
+1. Run `supabase/schema.sql` in the Supabase SQL Editor.
+2. Create an owner under Authentication → Users.
+3. Add the owner's Auth UUID to `public.site_owners` using the SQL example at the end of the schema.
+4. Set `SLIDEVERSE_SUPABASE_URL` and the public anon/publishable key in `owner/config.js`.
+5. Serve the site over HTTPS and test login, uploads, and public catalog visibility before publishing.
 
-## PowerPoint previews
-The public template preview modal embeds the original PPTX using Microsoft Office Online Viewer. The source PPTX must be publicly reachable for this viewer to load it. Do not use this method for premium/private files; those require a protected preview service.
+For a database that already uses the included schema, run `supabase/migrations/20261208_add_template_price.sql` once. Do not run the price migration as a substitute for the first-time schema.
+
+## Delivery and preview limits
+
+Uploaded PowerPoint files remain in the private `template-files` bucket. Public catalog records expose title, category, description, access, price, and an optional HTTPS `preview_url` only. Add a public image meant for display to that field if one is available; never enter a private PPTX URL. Without an image URL, the listing shows that preview is not available yet.
+
+The current package does not include a secure preview conversion worker, a free-file delivery endpoint, or payment verification. New uploaded files are not downloadable from the public site, even when marked Free. Premium access is not sold or released. Those services must be implemented server-side before offering file delivery or paid downloads; do not make the PPTX bucket public or use the Microsoft Office viewer for private uploads.
+
+## Updating the public site
+
+Keep the canonical website address in `index.html`, the templates page metadata, sitemap, and robots rules in sync if the domain changes. Existing portfolio and bundled-template image filenames are referenced by the current page scripts; preserve those paths when replacing assets.

@@ -9,6 +9,7 @@ create table if not exists public.templates (
   status text not null default 'draft' check (status in ('draft','published')),
   file_path text not null,
   preview_path text,
+  preview_url text,
   slide_count integer,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -17,6 +18,9 @@ alter table public.templates enable row level security;
 -- Public visitors can read only published catalogue metadata.
 drop policy if exists "Public can read published templates" on public.templates;
 create policy "Public can read published templates" on public.templates for select using (status='published');
+-- Limit anonymous catalog reads to display fields; never expose private storage paths.
+revoke select on public.templates from anon;
+grant select (id,title,category,description,access,price,status,preview_url,slide_count,created_at,updated_at) on public.templates to anon;
 -- Only authenticated owner accounts explicitly allow-listed below can manage records.
 create table if not exists public.site_owners(user_id uuid primary key references auth.users(id) on delete cascade);
 alter table public.site_owners enable row level security;
