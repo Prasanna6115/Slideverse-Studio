@@ -5,6 +5,7 @@ create table if not exists public.templates (
   category text not null,
   description text default '',
   access text not null check (access in ('free','paid')),
+  price numeric(10,2) not null default 0 check (price >= 0),
   status text not null default 'draft' check (status in ('draft','published')),
   file_path text not null,
   preview_path text,

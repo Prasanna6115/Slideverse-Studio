@@ -14,10 +14,14 @@
     const action = paid
       ? '<span class="template-unavailable" aria-disabled="true">Premium access coming soon</span>'
       : '<a class="button button-primary template-action" href="' + esc(item.file) + '" download>Download PowerPoint <span aria-hidden="true">↓</span></a>';
-    const price = paid && item.priceLabel ? '<span class="template-price">' + esc(item.priceLabel) + '</span>' : "";
-    const thumbnail = item.thumbnail
-      ? '<div class="template-thumb-wrap"><img class="template-cover" src="' + esc(item.thumbnail) + '" alt="First slide thumbnail of ' + esc(item.title) + '" loading="lazy"></div>'
-      : '<div class="template-art template-art-' + ((index % 3) + 1) + '"><span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span><span class="art-monogram">' + esc((item.category || "S").slice(0, 1).toUpperCase()) + '</span><span class="art-mark">SLIDEVERSE<br>DESIGNS</span></div>';
+    const price = paid && item.price ? '<span class="template-price">₹' + esc(item.price) + '</span>' : "";
+    const slides = Array.isArray(item.thumbnails) ? item.thumbnails : [];
+    const thumbnail = slides.length
+      ? '<button class="template-mini-preview" type="button" data-preview="' + esc(item.id) + '" aria-label="Preview ' + esc(item.title) + '">' +
+          '<img class="template-mini-slide" src="' + esc(slides[0]) + '" alt="Slide 1 of ' + esc(item.title) + '" loading="lazy">' +
+          '<span class="mini-preview-hint">Click to preview <span aria-hidden="true">↗</span></span>' +
+          '<span class="mini-slide-count">' + slides.length + ' slides</span></button>'
+      : '<button class="template-mini-preview template-mini-placeholder" type="button" data-preview="' + esc(item.id) + '"><span class="art-monogram">' + esc((item.category || "S").slice(0,1).toUpperCase()) + '</span><span class="mini-preview-hint">Click to preview ↗</span></button>';
     return '<article class="template-card" data-template-id="' + esc(item.id) + '">' +
       thumbnail +
       '<div class="template-card-body">' +
@@ -36,7 +40,21 @@
     grid.innerHTML = shown.map(t => card(t, templates.indexOf(t))).join("");
     empty.hidden = shown.length > 0;
     count.textContent = shown.length + (shown.length === 1 ? " template" : " templates");
-    grid.querySelectorAll(".preview-trigger").forEach(b => b.addEventListener("click", () => openPreview(b.dataset.preview)));
+    grid.querySelectorAll("[data-preview]").forEach(b => b.addEventListener("click", () => openPreview(b.dataset.preview)));
+    grid.querySelectorAll(".template-mini-preview").forEach(button => {
+      const item = templates.find(t => t.id === button.dataset.preview);
+      const img = button.querySelector(".template-mini-slide");
+      if (!item || !img || !Array.isArray(item.thumbnails) || item.thumbnails.length < 2) return;
+      let slide = 0, timer = null;
+      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+      const advance = () => { slide = (slide + 1) % item.thumbnails.length; img.src = item.thumbnails[slide]; img.alt = "Slide " + (slide + 1) + " of " + item.title; };
+      const start = () => { stop(); timer = setInterval(advance, 1800); };
+      start();
+      button.addEventListener("mouseenter", stop);
+      button.addEventListener("mouseleave", start);
+      button.addEventListener("focus", stop);
+      button.addEventListener("blur", start);
+    });
   }
   function refreshCategories() {
     category.innerHTML = '<option value="all">All categories</option>';

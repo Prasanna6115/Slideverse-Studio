@@ -27,3 +27,11 @@
 
 ## Local preview
 Open `index.html` with a local static server (recommended) or use the existing Netlify preview. The owner dashboard is at `/owner/`.
+
+
+## Template card behaviour and pricing
+- Each existing template card cycles through its 10 generated slide thumbnails automatically (about every 1.8 seconds).
+- Hovering a card pauses the carousel and reveals the preview affordance; clicking the mini-slide or Preview button opens the original PPTX in the Office Online Viewer.
+- Owner upload form includes category, Free/Premium and INR price for Premium items.
+- For an existing Supabase project, run `supabase/migrations/20261208_add_template_price.sql` once to add the price column.
+- The current owner upload still creates a draft. The existing static catalogue does not yet automatically sync newly uploaded Supabase records into the public gallery. That needs the next integration step: public catalogue query + preview generation/storage workflow. The three sample decks' mini-slide assets are already generated.

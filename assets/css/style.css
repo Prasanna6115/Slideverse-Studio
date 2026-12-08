@@ -1384,3 +1384,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .contact-hours p span { display: block; min-width: 0; }
   .contact-hours p + p { margin-top: 6px; }
 }
+
+/* Footer workspace link — intentionally subtle and balanced with the existing footer */
+.footer-grid { grid-template-columns: 2fr 1fr 1.35fr 1fr; }
+.footer-owner .owner-login-link { display:inline-flex; align-items:center; gap:7px; width:max-content; padding:8px 11px; border:1px solid var(--line); border-radius:8px; color:var(--text-2); font-size:13px; transition:border-color .2s ease,color .2s ease,background .2s ease; }
+.footer-owner .owner-login-link span { color:var(--lavender); }
+.footer-owner .owner-login-link:hover { color:var(--text); border-color:var(--lavender); background:rgba(155,92,255,.08); }
+@media(max-width:900px) { .footer-grid { grid-template-columns:1.5fr 1fr; } }
+@media(max-width:560px) { .footer-grid { grid-template-columns:1fr 1fr; gap:28px 18px; } .footer-brand { grid-column:1/-1; } }
