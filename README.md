@@ -31,3 +31,7 @@ Open `index.html` in a browser, or serve this folder with a local static file se
 - Update `lastmod` in `sitemap.xml` when the indexed page changes.
 
 The site is static and sends enquiries through the listed WhatsApp and email links; it does not store customer submissions.
+
+
+## Owner dashboard development
+See `OWNER-SETUP.md` and `supabase/schema.sql` before enabling `/owner/`. The owner dashboard requires Supabase project configuration. Newly uploaded PPTX preview rendering needs a separately deployed server-side conversion worker; payment and premium delivery are not enabled yet.
