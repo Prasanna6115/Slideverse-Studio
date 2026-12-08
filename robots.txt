@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slideversestudio.netlify.app/sitemap.xml
