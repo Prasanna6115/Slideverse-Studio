@@ -6,7 +6,7 @@ window.SLIDEVERSE_TEMPLATES = [
     category: "Literature",
     access: "free",
     format: "PowerPoint",
-    file: "../assets/templates/classical-literature-presentation.pptx"
+    file: "../assets/templates/Classical%20Literature%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
     id: "agriculture",
@@ -14,7 +14,7 @@ window.SLIDEVERSE_TEMPLATES = [
     category: "Agriculture",
     access: "free",
     format: "PowerPoint",
-    file: "../assets/templates/agriculture-presentation.pptx"
+    file: "../assets/templates/Agriculture%20Presentation%20-%20SLIDEVERSE.pptx"
   },
   {
     id: "architecture",
@@ -22,6 +22,6 @@ window.SLIDEVERSE_TEMPLATES = [
     category: "Architecture",
     access: "free",
     format: "PowerPoint",
-    file: "../assets/templates/architecture-presentation.pptx"
+    file: "../assets/templates/Architecture%20Presentation%20-%20SLIDEVERSE.pptx"
   }
 ];
